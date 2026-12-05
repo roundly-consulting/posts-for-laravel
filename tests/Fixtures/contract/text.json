@@ -1,0 +1,156 @@
+{
+    "rendering": {
+        "uuids": [
+            "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+            "ABCDEF01-2345-6789-ABCD-EF0123456789"
+        ],
+        "strip": "<p>See  and , , not [media:123] nor [media:0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d|bad variant] or [media:0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d|].</p>",
+        "keep": "<p>See [media:0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d] and [media:0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d|thumb], [media:ABCDEF01-2345-6789-ABCD-EF0123456789|x-1_2], not [media:123] nor [media:0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d|bad variant] or [media:0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d|].</p>",
+        "disabled": "<p>See [media:0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d] and [media:0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d|thumb], [media:ABCDEF01-2345-6789-ABCD-EF0123456789|x-1_2], not [media:123] nor [media:0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d|bad variant] or [media:0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d|].</p>"
+    },
+    "translations": {
+        "sk": "Ahoj",
+        "en": "Hallo",
+        "en_without_fallback": "",
+        "aa": "Hallo",
+        "en_posts_fallback_sk": "Ahoj",
+        "en_translatable_fallback_de": "Hallo",
+        "fallback_en": "Hello"
+    },
+    "slugs": [
+        {
+            "title": {
+                "en": "Hello World",
+                "sk": "Ahoj svet"
+            },
+            "slug": "hello-world"
+        },
+        {
+            "title": {
+                "en": "Hello World"
+            },
+            "slug": "hello-world-2"
+        },
+        {
+            "title": {
+                "sk": "Ahoj svet"
+            },
+            "slug": "ahoj-svet-2"
+        },
+        {
+            "title": {
+                "en": "Žltý kôň & spol.",
+                "sk": "Žltý kôň & spol."
+            },
+            "slug": "zlty-kon-spol"
+        },
+        {
+            "title": {
+                "en": "   "
+            },
+            "slug": ""
+        },
+        {
+            "title": {
+                "en": "Ünïcödé — ½ price!"
+            },
+            "slug": "unicode-price"
+        },
+        {
+            "title": {
+                "en": "Hello World"
+            },
+            "manual": {
+                "en": "My Own  Slug!"
+            },
+            "slug": "my-own-slug"
+        },
+        {
+            "title": {
+                "en": "Hello World"
+            },
+            "trashed_collision": true,
+            "slug": "hello-world-3"
+        }
+    ],
+    "taxonomy": [
+        {
+            "model": "category",
+            "name": {
+                "en": "News",
+                "sk": "Správy"
+            },
+            "slug": "news"
+        },
+        {
+            "model": "tag",
+            "name": {
+                "en": "News",
+                "sk": "Správy"
+            },
+            "slug": "news"
+        },
+        {
+            "model": "category",
+            "name": {
+                "en": "News"
+            },
+            "slug": "news-2"
+        },
+        {
+            "model": "tag",
+            "name": {
+                "en": "News"
+            },
+            "slug": "news-2"
+        },
+        {
+            "model": "category",
+            "name": {
+                "sk": "Správy"
+            },
+            "slug": "spravy-2"
+        },
+        {
+            "model": "tag",
+            "name": {
+                "sk": "Správy"
+            },
+            "slug": "spravy-2"
+        }
+    ],
+    "seo": {
+        "to_bag": {
+            "canonical": "https://example.com/a",
+            "og_title": "OG",
+            "og_description": "OG description",
+            "og_image": "https://example.com/a.png",
+            "og_type": "website",
+            "twitter_card": "summary",
+            "twitter_site": "@site",
+            "twitter_creator": "@creator",
+            "robots": "noindex",
+            "og_site_name": "Site"
+        },
+        "from_bag": {
+            "metaTitle": "T",
+            "metaDescription": null,
+            "canonical": "https://example.com",
+            "ogTitle": null,
+            "ogDescription": null,
+            "ogImage": null,
+            "ogType": null,
+            "twitterCard": null,
+            "twitterSite": null,
+            "twitterCreator": null,
+            "robots": "index",
+            "ogSiteName": null
+        }
+    },
+    "messages": {
+        "archived_to_published": "Cannot transition a post from [archived] to [published].",
+        "archived_to_scheduled": "Cannot transition a post from [archived] to [scheduled].",
+        "scheduled_without_date": "A scheduled post needs a publish date.",
+        "would_cycle": "Category [7] cannot be the parent of category [5]: the hierarchy would loop."
+    }
+}

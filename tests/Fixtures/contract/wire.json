@@ -1,0 +1,615 @@
+{
+    "events": [
+        {
+            "event": "PostPublished",
+            "post": 2
+        },
+        {
+            "event": "PostScheduled",
+            "post": 3
+        },
+        {
+            "event": "PostPublished",
+            "post": 4
+        },
+        {
+            "event": "PostScheduled",
+            "post": 5
+        },
+        {
+            "event": "PostPublished",
+            "post": 6
+        },
+        {
+            "event": "PostPublished",
+            "post": 1
+        },
+        {
+            "event": "PostArchived",
+            "post": 2
+        },
+        {
+            "event": "PostDrafted",
+            "post": 2
+        },
+        {
+            "event": "PostScheduled",
+            "post": 3
+        },
+        {
+            "event": "PostPublished",
+            "post": 5
+        },
+        {
+            "event": "PostArchived",
+            "post": 4
+        },
+        {
+            "event": "PostArchived",
+            "post": 6
+        }
+    ],
+    "lifecycle": [
+        {
+            "step": "publish",
+            "post": 1,
+            "status": "published",
+            "published_at": "2026-09-28 12:00:00"
+        },
+        {
+            "step": "publish again",
+            "post": 1,
+            "status": "published",
+            "published_at": "2026-09-28 12:00:00"
+        },
+        {
+            "step": "archive",
+            "post": 2,
+            "status": "archived",
+            "published_at": "2026-09-28 12:00:00"
+        },
+        {
+            "step": "archive again",
+            "post": 2,
+            "status": "archived",
+            "published_at": "2026-09-28 12:00:00"
+        },
+        {
+            "step": "unpublish",
+            "post": 2,
+            "status": "draft",
+            "published_at": null
+        },
+        {
+            "step": "unpublish again",
+            "post": 2,
+            "status": "draft",
+            "published_at": null
+        },
+        {
+            "step": "reschedule",
+            "post": 3,
+            "status": "scheduled",
+            "published_at": "2026-09-30 12:00:01"
+        },
+        {
+            "step": "publish due",
+            "post": 5,
+            "status": "published",
+            "published_at": "2026-09-28 11:59:00"
+        },
+        {
+            "step": "not due",
+            "post": 3,
+            "status": "scheduled",
+            "published_at": "2026-09-30 12:00:01"
+        },
+        {
+            "step": "report upheld",
+            "post": 4,
+            "status": "archived",
+            "published_at": "2026-09-28 11:00:00"
+        },
+        {
+            "step": "report threshold",
+            "post": 6,
+            "status": "archived",
+            "published_at": "2026-09-28 12:00:00"
+        }
+    ],
+    "publish_due": 1,
+    "errors": {
+        "scheduled_without_date": "A scheduled post needs a publish date.",
+        "publish_archived": "Cannot transition a post from [archived] to [published].",
+        "schedule_archived": "Cannot transition a post from [archived] to [scheduled].",
+        "cycle": "Category [3] cannot be the parent of category [1]: the hierarchy would loop.",
+        "self_parent": "Category [1] cannot be the parent of category [1]: the hierarchy would loop."
+    },
+    "tree": {
+        "ancestors": [
+            2,
+            1
+        ],
+        "descendants": [
+            2,
+            3
+        ]
+    },
+    "scopes": {
+        "published": [
+            1,
+            4,
+            5,
+            6
+        ],
+        "draft": [
+            2
+        ],
+        "scheduled": [
+            3
+        ],
+        "archived": [],
+        "in_category_rust": [
+            1
+        ],
+        "in_category_tutorials": [
+            4
+        ],
+        "in_category_navody_sk": [
+            4
+        ],
+        "with_tag_php": [
+            1
+        ],
+        "with_tag_rust": [
+            1
+        ],
+        "find_by_slug": 1,
+        "find_by_slug_en_only": null,
+        "find_by_slug_custom": 4,
+        "find_by_slug_second": 2
+    },
+    "tags": [
+        {
+            "id": 1,
+            "name": "php",
+            "slug": "php"
+        },
+        {
+            "id": 2,
+            "name": "laravel",
+            "slug": "laravel"
+        },
+        {
+            "id": 3,
+            "name": "rust",
+            "slug": "rust"
+        },
+        {
+            "id": 4,
+            "name": "new tag",
+            "slug": "new-tag"
+        },
+        {
+            "id": 5,
+            "name": "Rust",
+            "slug": "rust-2"
+        }
+    ],
+    "first_tags": [
+        1,
+        3,
+        5
+    ],
+    "rendered": {
+        "first": {
+            "seo": {
+                "metaTitle": "Meta EN",
+                "metaDescription": "The intro.",
+                "canonical": null,
+                "ogTitle": "Meta EN",
+                "ogDescription": "The intro.",
+                "ogImage": "https://example.com/fallback.png",
+                "ogType": "website",
+                "twitterCard": "summary_large_image",
+                "twitterSite": "@blog",
+                "twitterCreator": "@jane",
+                "robots": "index,follow",
+                "ogSiteName": "The Blog"
+            },
+            "json_ld": {
+                "@context": "https://schema.org",
+                "@type": "BlogPosting",
+                "headline": "Hello World",
+                "description": "The intro.",
+                "image": "https://example.com/fallback.png",
+                "datePublished": "2026-09-28T12:00:00+00:00",
+                "dateModified": "2026-09-28T12:00:01+00:00",
+                "author": {
+                    "@type": "Person",
+                    "name": "Jane Doe"
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "Roundly & Co",
+                    "logo": {
+                        "@type": "ImageObject",
+                        "url": "https://example.com/logo.png"
+                    }
+                },
+                "keywords": [
+                    "php",
+                    "rust",
+                    "Rust"
+                ],
+                "articleSection": [
+                    "Rust"
+                ]
+            },
+            "meta_tags": "<title>Meta EN</title>\n<meta name=\"description\" content=\"The intro.\">\n<meta name=\"robots\" content=\"index,follow\">\n<meta property=\"og:title\" content=\"Meta EN\">\n<meta property=\"og:description\" content=\"The intro.\">\n<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:image\" content=\"https://example.com/fallback.png\">\n<meta property=\"og:site_name\" content=\"The Blog\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">\n<meta name=\"twitter:site\" content=\"@blog\">\n<meta name=\"twitter:creator\" content=\"@jane\">\n",
+            "json_ld_tag": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"Hello World\",\"description\":\"The intro.\",\"image\":\"https://example.com/fallback.png\",\"datePublished\":\"2026-09-28T12:00:00+00:00\",\"dateModified\":\"2026-09-28T12:00:01+00:00\",\"author\":{\"@type\":\"Person\",\"name\":\"Jane Doe\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"Roundly \\u0026 Co\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://example.com/logo.png\"}},\"keywords\":[\"php\",\"rust\",\"Rust\"],\"articleSection\":[\"Rust\"]}</script>\n"
+        },
+        "fourth": {
+            "seo": {
+                "metaTitle": "Guide meta",
+                "metaDescription": "Learn \"it\".",
+                "canonical": "https://example.com/sk/navod",
+                "ogTitle": "Guide meta",
+                "ogDescription": "Learn \"it\".",
+                "ogImage": "https://example.com/fallback.png",
+                "ogType": "article",
+                "twitterCard": "summary_large_image",
+                "twitterSite": "@blog",
+                "twitterCreator": null,
+                "robots": "index,follow",
+                "ogSiteName": "The Blog"
+            },
+            "json_ld": {
+                "@context": "https://schema.org",
+                "@type": "BlogPosting",
+                "headline": "Guide <one>",
+                "description": "Learn \"it\".",
+                "image": "https://example.com/fallback.png",
+                "datePublished": "2026-09-28T11:00:00+00:00",
+                "dateModified": "2026-09-28T12:00:01+00:00",
+                "author": {
+                    "@type": "Person",
+                    "name": "Jane Doe"
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "Roundly & Co",
+                    "logo": {
+                        "@type": "ImageObject",
+                        "url": "https://example.com/logo.png"
+                    }
+                },
+                "mainEntityOfPage": {
+                    "@type": "WebPage",
+                    "@id": "https://example.com/sk/navod"
+                },
+                "articleSection": [
+                    "Tutorials"
+                ]
+            },
+            "meta_tags": "<title>Guide meta</title>\n<meta name=\"description\" content=\"Learn &quot;it&quot;.\">\n<meta name=\"robots\" content=\"index,follow\">\n<link rel=\"canonical\" href=\"https://example.com/sk/navod\">\n<meta property=\"og:title\" content=\"Guide meta\">\n<meta property=\"og:description\" content=\"Learn &quot;it&quot;.\">\n<meta property=\"og:type\" content=\"article\">\n<meta property=\"og:image\" content=\"https://example.com/fallback.png\">\n<meta property=\"og:site_name\" content=\"The Blog\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">\n<meta name=\"twitter:site\" content=\"@blog\">\n",
+            "json_ld_tag": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"Guide \\u003Cone\\u003E\",\"description\":\"Learn \\u0022it\\u0022.\",\"image\":\"https://example.com/fallback.png\",\"datePublished\":\"2026-09-28T11:00:00+00:00\",\"dateModified\":\"2026-09-28T12:00:01+00:00\",\"author\":{\"@type\":\"Person\",\"name\":\"Jane Doe\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"Roundly \\u0026 Co\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://example.com/logo.png\"}},\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"https://example.com/sk/navod\"},\"articleSection\":[\"Tutorials\"]}</script>\n"
+        },
+        "fourth_sk": {
+            "seo": {
+                "metaTitle": "Návod",
+                "metaDescription": "Popis",
+                "canonical": "https://example.com/sk/navod",
+                "ogTitle": "Návod",
+                "ogDescription": "Popis",
+                "ogImage": "https://example.com/fallback.png",
+                "ogType": "article",
+                "twitterCard": "summary_large_image",
+                "twitterSite": "@blog",
+                "twitterCreator": null,
+                "robots": "index,follow",
+                "ogSiteName": "The Blog"
+            },
+            "json_ld": {
+                "@context": "https://schema.org",
+                "@type": "BlogPosting",
+                "headline": "Návod",
+                "description": "Popis",
+                "image": "https://example.com/fallback.png",
+                "datePublished": "2026-09-28T11:00:00+00:00",
+                "dateModified": "2026-09-28T12:00:01+00:00",
+                "author": {
+                    "@type": "Person",
+                    "name": "Jane Doe"
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "Roundly & Co",
+                    "logo": {
+                        "@type": "ImageObject",
+                        "url": "https://example.com/logo.png"
+                    }
+                },
+                "mainEntityOfPage": {
+                    "@type": "WebPage",
+                    "@id": "https://example.com/sk/navod"
+                },
+                "articleSection": [
+                    "Návody"
+                ]
+            },
+            "meta_tags": "<title>Návod</title>\n<meta name=\"description\" content=\"Popis\">\n<meta name=\"robots\" content=\"index,follow\">\n<link rel=\"canonical\" href=\"https://example.com/sk/navod\">\n<meta property=\"og:title\" content=\"Návod\">\n<meta property=\"og:description\" content=\"Popis\">\n<meta property=\"og:type\" content=\"article\">\n<meta property=\"og:image\" content=\"https://example.com/fallback.png\">\n<meta property=\"og:site_name\" content=\"The Blog\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">\n<meta name=\"twitter:site\" content=\"@blog\">\n",
+            "json_ld_tag": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"Návod\",\"description\":\"Popis\",\"image\":\"https://example.com/fallback.png\",\"datePublished\":\"2026-09-28T11:00:00+00:00\",\"dateModified\":\"2026-09-28T12:00:01+00:00\",\"author\":{\"@type\":\"Person\",\"name\":\"Jane Doe\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"Roundly \\u0026 Co\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://example.com/logo.png\"}},\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"https://example.com/sk/navod\"},\"articleSection\":[\"Návody\"]}</script>\n"
+        },
+        "second_article": {
+            "seo": {
+                "metaTitle": "Hello World",
+                "metaDescription": "Second.",
+                "canonical": null,
+                "ogTitle": "Hello World",
+                "ogDescription": "Second.",
+                "ogImage": null,
+                "ogType": "article",
+                "twitterCard": "summary_large_image",
+                "twitterSite": "@blog",
+                "twitterCreator": null,
+                "robots": "index,follow",
+                "ogSiteName": "The Blog"
+            },
+            "json_ld": {
+                "@context": "https://schema.org",
+                "@type": "Article",
+                "headline": "Hello World",
+                "description": "Second.",
+                "dateModified": "2026-09-28T12:00:01+00:00",
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "Roundly & Co",
+                    "logo": {
+                        "@type": "ImageObject",
+                        "url": "https://example.com/logo.png"
+                    }
+                }
+            },
+            "meta_tags": "<title>Hello World</title>\n<meta name=\"description\" content=\"Second.\">\n<meta name=\"robots\" content=\"index,follow\">\n<meta property=\"og:title\" content=\"Hello World\">\n<meta property=\"og:description\" content=\"Second.\">\n<meta property=\"og:type\" content=\"article\">\n<meta property=\"og:site_name\" content=\"The Blog\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">\n<meta name=\"twitter:site\" content=\"@blog\">\n",
+            "json_ld_tag": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Hello World\",\"description\":\"Second.\",\"dateModified\":\"2026-09-28T12:00:01+00:00\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"Roundly \\u0026 Co\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://example.com/logo.png\"}}}</script>\n"
+        }
+    },
+    "posts": [
+        {
+            "id": 1,
+            "status": "published",
+            "published_at": "2026-09-28 12:00:00",
+            "title": {
+                "en": "Hello World",
+                "sk": "Ahoj svet"
+            },
+            "slug": {
+                "en": "hello-world",
+                "sk": "ahoj-svet"
+            },
+            "perex": {
+                "en": "The intro."
+            },
+            "content": {
+                "en": "<p>Body & more</p>"
+            },
+            "meta_title": {
+                "en": "Meta EN"
+            },
+            "meta_description": null,
+            "seo": {
+                "canonical": null,
+                "og_title": null,
+                "og_description": null,
+                "og_image": null,
+                "og_type": "website",
+                "twitter_card": null,
+                "twitter_site": null,
+                "twitter_creator": "@jane",
+                "robots": null,
+                "og_site_name": null
+            },
+            "author_type": "AuthorTestModel",
+            "author_id": 1,
+            "created_at": "2026-09-28 12:00:00",
+            "updated_at": "2026-09-28 12:00:01",
+            "deleted_at": null
+        },
+        {
+            "id": 2,
+            "status": "draft",
+            "published_at": null,
+            "title": {
+                "en": "Hello World"
+            },
+            "slug": {
+                "en": "hello-world-2"
+            },
+            "perex": {
+                "en": "Second."
+            },
+            "content": null,
+            "meta_title": null,
+            "meta_description": null,
+            "seo": null,
+            "author_type": null,
+            "author_id": null,
+            "created_at": "2026-09-28 12:00:00",
+            "updated_at": "2026-09-28 12:00:01",
+            "deleted_at": null
+        },
+        {
+            "id": 3,
+            "status": "scheduled",
+            "published_at": "2026-09-30 12:00:01",
+            "title": {
+                "en": "Future plans"
+            },
+            "slug": {
+                "en": "future-plans"
+            },
+            "perex": null,
+            "content": null,
+            "meta_title": null,
+            "meta_description": null,
+            "seo": null,
+            "author_type": null,
+            "author_id": null,
+            "created_at": "2026-09-28 12:00:00",
+            "updated_at": "2026-09-28 12:00:01",
+            "deleted_at": null
+        },
+        {
+            "id": 4,
+            "status": "archived",
+            "published_at": "2026-09-28 11:00:00",
+            "title": {
+                "en": "Guide <one>",
+                "sk": "Návod"
+            },
+            "slug": {
+                "en": "custom-slug",
+                "sk": "navod"
+            },
+            "perex": {
+                "en": "Learn \"it\".",
+                "sk": "Nauč sa."
+            },
+            "content": null,
+            "meta_title": {
+                "en": "Guide meta"
+            },
+            "meta_description": {
+                "sk": "Popis"
+            },
+            "seo": {
+                "canonical": "https://example.com/sk/navod",
+                "og_title": null,
+                "og_description": null,
+                "og_image": null,
+                "og_type": null,
+                "twitter_card": null,
+                "twitter_site": null,
+                "twitter_creator": null,
+                "robots": null,
+                "og_site_name": null
+            },
+            "author_type": "AuthorTestModel",
+            "author_id": 1,
+            "created_at": "2026-09-28 12:00:00",
+            "updated_at": "2026-09-28 12:00:01",
+            "deleted_at": null
+        },
+        {
+            "id": 5,
+            "status": "published",
+            "published_at": "2026-09-28 11:59:00",
+            "title": {
+                "en": "Due soon"
+            },
+            "slug": {
+                "en": "due-soon"
+            },
+            "perex": null,
+            "content": null,
+            "meta_title": null,
+            "meta_description": null,
+            "seo": null,
+            "author_type": null,
+            "author_id": null,
+            "created_at": "2026-09-28 12:00:00",
+            "updated_at": "2026-09-28 12:00:01",
+            "deleted_at": null
+        },
+        {
+            "id": 6,
+            "status": "archived",
+            "published_at": "2026-09-28 12:00:00",
+            "title": {
+                "en": "Moderated"
+            },
+            "slug": {
+                "en": "moderated"
+            },
+            "perex": null,
+            "content": null,
+            "meta_title": null,
+            "meta_description": null,
+            "seo": null,
+            "author_type": null,
+            "author_id": null,
+            "created_at": "2026-09-28 12:00:00",
+            "updated_at": "2026-09-28 12:00:01",
+            "deleted_at": "2026-09-28 12:00:01"
+        }
+    ],
+    "categories": [
+        {
+            "id": 1,
+            "parent_id": null,
+            "name": {
+                "en": "Tutorials",
+                "sk": "Návody"
+            },
+            "slug": {
+                "en": "tutorials",
+                "sk": "navody"
+            },
+            "position": 0
+        },
+        {
+            "id": 2,
+            "parent_id": 1,
+            "name": {
+                "en": "Rust"
+            },
+            "slug": {
+                "en": "rust"
+            },
+            "position": 0
+        },
+        {
+            "id": 3,
+            "parent_id": 2,
+            "name": {
+                "en": "Async"
+            },
+            "slug": {
+                "en": "async"
+            },
+            "position": 2
+        }
+    ],
+    "pivots": {
+        "category_post": [
+            {
+                "post_id": 1,
+                "category_id": 2,
+                "created_at": "2026-09-28 12:00:01"
+            },
+            {
+                "post_id": 4,
+                "category_id": 1,
+                "created_at": "2026-09-28 12:00:01"
+            }
+        ],
+        "post_tag": [
+            {
+                "post_id": 1,
+                "tag_id": 1,
+                "created_at": "2026-09-28 12:00:00"
+            },
+            {
+                "post_id": 1,
+                "tag_id": 3,
+                "created_at": "2026-09-28 12:00:01"
+            },
+            {
+                "post_id": 1,
+                "tag_id": 5,
+                "created_at": "2026-09-28 12:00:01"
+            }
+        ]
+    }
+}
