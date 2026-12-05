@@ -36,7 +36,9 @@ final readonly class PublishDuePostsAction
         foreach ($due as $post) {
             $published += $post->getConnection()->transaction(static function () use ($post): int {
                 $claimed = StoredPostState::lock($post, static function (Builder $query): void {
-                    $query->where('status', PostStatus::Scheduled)->where('published_at', '<=', now());
+                    $query->where('status', PostStatus::Scheduled)
+                        ->where('published_at', '<=', now())
+                        ->whereNull($query->getModel()->getQualifiedDeletedAtColumn());
                 });
 
                 if (! $claimed) {

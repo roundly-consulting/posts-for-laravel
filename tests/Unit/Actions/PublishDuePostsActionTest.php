@@ -35,3 +35,20 @@ it('publishes due scheduled posts at their scheduled time and counts them', func
 it('returns zero when nothing is due', function (): void {
     expect(app(PublishDuePostsAction::class)->execute())->toBe(0);
 });
+
+it('never publishes a post trashed after the run listed it', function (): void {
+    CarbonImmutable::setTestNow('2026-01-01 12:00:00');
+
+    [$first, $second] = Post::factory()->count(2)
+        ->create(['status' => PostStatus::Scheduled, 'published_at' => now()->subHour()])
+        ->all();
+
+    Event::listen(PostPublished::class, static function (PostPublished $event) use ($first, $second): void {
+        if ((string) $event->postId === (string) $first->getKey()) {
+            Post::query()->whereKey($second->getKey())->update(['deleted_at' => now()]);
+        }
+    });
+
+    expect(app(PublishDuePostsAction::class)->execute())->toBe(1)
+        ->and(Post::withTrashed()->find($second->getKey())?->status)->toBe(PostStatus::Scheduled);
+});
