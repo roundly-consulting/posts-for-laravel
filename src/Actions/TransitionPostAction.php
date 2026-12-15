@@ -35,7 +35,10 @@ final readonly class TransitionPostAction
     public function execute(Post $post, PostStatus $status, ?CarbonInterface $publishedAt, bool $keepDate = false): bool
     {
         return $post->getConnection()->transaction(static function () use ($post, $status, $publishedAt, $keepDate): bool {
-            StoredPostState::lock($post);
+            // Deleted meanwhile: nothing to move, and the caller fires no event.
+            if (! StoredPostState::lock($post)) {
+                return false;
+            }
 
             if ($post->status === PostStatus::Archived && $status !== PostStatus::Draft && $status !== PostStatus::Archived) {
                 throw InvalidPostStatusTransitionException::between($post->status, $status);

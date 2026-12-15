@@ -24,10 +24,10 @@ final readonly class SchedulePostAction
      */
     public function execute(Post $post, CarbonInterface $at): Post
     {
-        // Scheduling always moves the date, so it always fires.
-        $this->transition->execute($post, PostStatus::Scheduled, $at);
-
-        PostScheduled::dispatch($post->id);
+        // Scheduling always moves the date, so it fires unless the row is gone.
+        if ($this->transition->execute($post, PostStatus::Scheduled, $at)) {
+            PostScheduled::dispatch($post->id);
+        }
 
         return $post;
     }
