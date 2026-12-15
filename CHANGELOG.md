@@ -9,6 +9,7 @@ All notable changes to `posts-for-laravel` are documented in this file. The form
 ### Fixed
 
 - `posts:publish-scheduled` no longer publishes a post trashed after the run listed it: the locked claim skips trashed rows.
+- The category cycle guard walks the parents under row locks, so two concurrent opposite moves can't both pass.
 - Publishing, scheduling or archiving a post whose row was deleted meanwhile moves nothing and fires no event.
 - The reports moderation listener re-reads the post under a row lock: a post archived after the event loaded it is no longer revived to draft.
 

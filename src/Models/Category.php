@@ -186,7 +186,9 @@ final class Category extends Model implements Sluggable
 
             $seen[(string) $current] = true;
 
-            $next = self::withTrashed()->whereKey($current)->value('parent_id');
+            // A locking read: a concurrent move of a category on the walk is waited for and seen,
+            // so "A under B" and "B under A" can't both pass (hold it by saving in a transaction).
+            $next = self::withTrashed()->whereKey($current)->lockForUpdate()->value('parent_id');
             $current = is_int($next) || is_string($next) ? $next : null;
         }
     }

@@ -3,9 +3,13 @@
 declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\DB;
 use RoundlyConsulting\Posts\Exceptions\InvalidCategoryParentException;
 use RoundlyConsulting\Posts\Models\Category;
 use RoundlyConsulting\Posts\Models\Post;
+use RoundlyConsulting\Testing\Database\DriverMatrix;
+use RoundlyConsulting\Testing\Fixtures\LockRecorder;
+use RoundlyConsulting\Testing\Fixtures\LockRecordingGrammar;
 
 it('auto-generates a translated slug from the name', function (): void {
     $category = Category::factory()->create(['name' => ['en' => 'Laravel Tips', 'sk' => 'Laravel Tipy']]);
@@ -123,3 +127,20 @@ it('terminates ancestors and descendants on an unsaved in-memory cycle', functio
     expect($a->ancestors()->all())->toBe([$b])
         ->and($a->descendants()->all())->toBe([$b]);
 });
+
+it('walks the parents under row locks', function (): void {
+    $a = Category::factory()->create();
+    $b = Category::factory()->create();
+
+    $connection = DB::connection();
+    $connection->setQueryGrammar(new LockRecordingGrammar($connection));
+    LockRecorder::flush();
+    LockRecorder::listenForMarkers();
+
+    $b->update(['parent_id' => $a->getKey()]);
+
+    // A concurrent "A under B" is waited for and seen, so both moves can't pass.
+    expect(collect(LockRecorder::recorded())->pluck('sql')->filter(
+        fn (string $sql): bool => str_contains($sql, 'post_categories'),
+    ))->not->toBeEmpty();
+})->skip(fn (): bool => DriverMatrix::driver() !== 'sqlite', 'recording grammar is sqlite-only');
