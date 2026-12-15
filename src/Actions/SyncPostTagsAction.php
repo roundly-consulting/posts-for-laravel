@@ -28,19 +28,41 @@ final readonly class SyncPostTagsAction
                 continue;
             }
 
-            $existing = Tag::query()
-                ->where(function (Builder $query) use ($locale, $tag): void {
-                    $query->getQuery()->where("name->{$locale}", $tag);
-                })
-                ->first();
-
-            $ids[] = $existing?->getKey() ?? Tag::create([
-                'name' => [$locale => $tag],
-            ])->getKey();
+            $ids[] = $this->named($locale, $tag)?->getKey() ?? $this->create($locale, $tag)->getKey();
         }
 
         $post->tags()->sync($ids);
 
         return $post;
+    }
+
+    private function named(string $locale, string $name, bool $locking = false): ?Tag
+    {
+        $query = Tag::query()
+            ->where(function (Builder $query) use ($locale, $name): void {
+                $query->getQuery()->where("name->{$locale}", $name);
+            })
+            ->orderBy((new Tag)->getKeyName());
+
+        return ($locking ? $query->lockForUpdate() : $query)->first();
+    }
+
+    /**
+     * Creates the tag. A concurrent sync of the same new name may have won the slug race, so this
+     * insert took the next suffix: the oldest tag with the name is kept and the newer one removed,
+     * so both syncs share one tag.
+     */
+    private function create(string $locale, string $name): Tag
+    {
+        $created = Tag::create(['name' => [$locale => $name]]);
+        $oldest = $this->named($locale, $name, locking: true);
+
+        if ($oldest instanceof Tag && ! $oldest->is($created)) {
+            $created->forceDelete();
+
+            return $oldest;
+        }
+
+        return $created;
     }
 }

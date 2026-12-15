@@ -37,3 +37,23 @@ it('matches tag names in the current locale', function (): void {
 
     expect(Tag::query()->sole()->getTranslations('name'))->toBe(['sk' => 'novinky']);
 });
+
+it('shares the tag a concurrent sync created with the same name', function (): void {
+    $post = Post::factory()->create();
+    $rival = null;
+
+    // A concurrent sync inserts the same new name between this sync's lookup and its insert.
+    Tag::creating(function () use (&$rival): void {
+        if ($rival !== null) {
+            return;
+        }
+
+        $rival = false;
+        $rival = Tag::query()->create(['name' => ['en' => 'fresh']]);
+    });
+
+    app(SyncPostTagsAction::class)->execute($post, ['fresh']);
+
+    expect(Tag::query()->withTrashed()->count())->toBe(1)
+        ->and($post->tags()->pluck('id')->all())->toBe([$rival->getKey()]);
+});
