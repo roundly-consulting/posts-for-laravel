@@ -260,3 +260,23 @@ it('leaves a draft untouched when its report is upheld', function (): void {
     Event::assertNotDispatched(PostArchived::class);
     Event::assertNotDispatched(PostDrafted::class);
 });
+
+it('never revives a post archived after the report loaded it', function (): void {
+    config()->set('posts.moderation.on_resolved', 'draft');
+    Event::fake([PostDrafted::class]);
+
+    $post = Post::factory()->published()->create();
+    $report = Reports::report($post)
+        ->by(ReaderTestModel::create(['name' => 'Ada']))
+        ->for('spam')
+        ->create();
+
+    // A moderator archives the post after the report's copy was loaded.
+    $report->setRelation('reported', $post);
+    Post::query()->whereKey($post->getKey())->update(['status' => PostStatus::Archived->value]);
+
+    app(SyncPostVisibilityFromReports::class)->handleResolved(new ReportResolved($report));
+
+    expect($post->fresh()?->status)->toBe(PostStatus::Archived);
+    Event::assertNotDispatched(PostDrafted::class);
+});

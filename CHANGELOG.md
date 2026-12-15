@@ -9,6 +9,7 @@ All notable changes to `posts-for-laravel` are documented in this file. The form
 ### Fixed
 
 - `posts:publish-scheduled` no longer publishes a post trashed after the run listed it: the locked claim skips trashed rows.
+- The reports moderation listener re-reads the post under a row lock: a post archived after the event loaded it is no longer revived to draft.
 
 ## 2.0.1 - 2026-11-24
 

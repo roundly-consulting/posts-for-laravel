@@ -61,20 +61,31 @@ final class SyncPostVisibilityFromReports
 
     private function unpublish(?Model $subject, string $action): void
     {
-        $post = $this->resolvePost($subject);
+        $subject = $this->resolvePost($subject);
 
-        // A scheduled post is taken off the schedule too: left alone, `publishDue()` would put
-        // the moderated content live at its date. Drafts and archived posts are left as they
-        // are, so the sync never double-archives or re-drafts.
-        if (! $post instanceof Post || ! in_array($post->status, [PostStatus::Published, PostStatus::Scheduled], true)) {
+        if (! $subject instanceof Post) {
             return;
         }
 
-        match ($action) {
-            'draft' => $post->unpublish(),
-            'archive' => $post->archive(),
-            default => null,
-        };
+        // The check and the move share one transaction under the row lock, against the stored
+        // row: a moderator who archived the post after the event's copy was loaded is seen, so
+        // a 'draft' action never revives an archived post.
+        $subject->getConnection()->transaction(static function () use ($subject, $action): void {
+            $post = $subject->newQuery()->whereKey($subject->getKey())->lockForUpdate()->first();
+
+            // A scheduled post is taken off the schedule too: left alone, `publishDue()` would put
+            // the moderated content live at its date. Drafts and archived posts are left as they
+            // are, so the sync never double-archives or re-drafts.
+            if (! $post instanceof Post || ! in_array($post->status, [PostStatus::Published, PostStatus::Scheduled], true)) {
+                return;
+            }
+
+            match ($action) {
+                'draft' => $post->unpublish(),
+                'archive' => $post->archive(),
+                default => null,
+            };
+        });
     }
 
     private function resolvePost(?Model $subject): ?Post
