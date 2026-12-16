@@ -6,6 +6,8 @@ All notable changes to `posts-for-laravel` are documented in this file. The form
 
 ## Unreleased
 
+## 2.0.2 - 2026-12-16
+
 ### Fixed
 
 - `posts:publish-scheduled` no longer publishes a post trashed after the run listed it: the locked claim skips trashed rows.
